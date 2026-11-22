@@ -2,6 +2,12 @@
 BankAccount account = new BankAccount("Alex", 5000);
 decimal remainingLimit = 10000m;
 
+BankAccount? account1 = new BankAccount("Alex", 5000);
+BankAccount? account2 = null;
+
+Console.WriteLine(BankService.GetAccountOwner(account1));
+Console.WriteLine(BankService.GetAccountOwner(account2));
+
 // Storage<decimal> money = new Storage<decimal>(5000m);
 
 // Storage<string> name = new Storage<string>("Alex");
@@ -146,7 +152,13 @@ while (true)
             break;
 
         case 3:
-            service.PrintHistory();
+            //service.PrintHistory();
+            Console.WriteLine(service.GetHistoryReport());
+
+            Task task1 = service.SaveHistoryToFileAsync("history.txt");
+            Task task2 = service.SaveHistoryToFileAsync("history.txt");
+
+            await Task.WhenAll(task1, task2);
             break;
 
         case 4:

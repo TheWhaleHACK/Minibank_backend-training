@@ -2,6 +2,7 @@ public class BankAccount
 {
     public string Owner { get; set; }
     public decimal Balance { get; private set; }
+    private readonly object _balanceLock = new object();
 
     public BankAccount(string name, decimal balance)
     {
@@ -11,22 +12,27 @@ public class BankAccount
 
     public bool Deposit(decimal amount)
     {
-        //Balance += amount > 0 ? amount : 0;
-        if (amount > 0)
+        lock (_balanceLock)
         {
+            if (amount <= 0)
+                return false;
+
             Balance += amount;
             return true;
         }
-        else return false;
     }
+
     public bool Withdraw(decimal amount)
     {
-        //Balance += amount > 0 ? amount : 0;
-        if (amount > 0 && amount <= Balance)
+        // lock это защита от асинхронности(2 человека пытаются снять деньги одновреремнно)
+        lock (_balanceLock)
         {
-            Balance -= amount;
-            return true;
+            if (amount > 0 && amount <= Balance)
+            {
+                Balance -= amount;
+                return true;
+            }
+            else return false;
         }
-        else return false;
     }
 }

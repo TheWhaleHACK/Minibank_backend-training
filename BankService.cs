@@ -1,9 +1,11 @@
+using System.Text;
 public class BankService
 {
     private readonly BankAccount account;
     private readonly INotification notification;
 
     private readonly List<BankOperation> history = new List<BankOperation>();
+    private readonly SemaphoreSlim _historySemaphore = new SemaphoreSlim(1, 1);
 
     public BankService(BankAccount account, INotification notification)
     {
@@ -74,14 +76,6 @@ public class BankService
         return true;
     }
 
-    public void PrintHistory()
-    {
-        foreach (BankOperation operation in history)
-        {
-            Console.WriteLine(operation.GetDescription());
-        }
-    }
-
     public decimal GetTotalDeposits()
     {
         // определяет что именно депозит операция, прошли на 2 неделе
@@ -114,6 +108,62 @@ public class BankService
             return 0m;
 
         return deposits.Average(operation => operation.Amount);
+    }
+
+    // По факту они оба одинаковые, просто разными способами. Второй более дешевый, меньше памяти занимает
+    public void PrintHistory()
+    {
+        foreach (BankOperation operation in history)
+        {
+            Console.WriteLine(operation.GetDescription());
+        }
+    }
+    public string GetHistoryReport()
+    {
+        StringBuilder report = new StringBuilder();
+        report.AppendLine("История операций:");
+
+        if (history.Count == 0)
+            report.AppendLine("Операций пока нет");
+        else
+        {
+            foreach (BankOperation operation in history)
+                report.AppendLine(operation.GetDescription());
+        }
+
+        return report.ToString();
+    }
+
+    public static string GetAccountOwner(BankAccount? account)
+    {
+        // Твоя реализация
+        return account?.Owner ?? "Счёт не найден";
+    }
+
+    public void SaveHistoryToFile(string path)
+    {
+        // Твоя реализация
+        using (StreamWriter writer = new StreamWriter(path)) // new нужен: если есть такой файл - то просто перезаписывает его
+        {
+            writer.WriteLine(GetHistoryReport());
+        }
+    }
+
+    public async Task SaveHistoryToFileAsync(string path)
+    {
+        // Твоя реализация
+        await _historySemaphore.WaitAsync();
+        try
+        {
+            using (StreamWriter writer = new StreamWriter(path))
+            {
+                await writer.WriteAsync(GetHistoryReport());
+            }
+        }
+        finally
+        {
+            _historySemaphore.Release();
+        }
     }
 }
 
