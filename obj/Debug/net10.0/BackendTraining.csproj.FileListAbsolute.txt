@@ -1,14 +1,33 @@
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\bin\Debug\net10.0\BackendTraining.exe
-C:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\bin\Debug\net10.0\BackendTraining.deps.json
-C:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\bin\Debug\net10.0\BackendTraining.runtimeconfig.json
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\bin\Debug\net10.0\BackendTraining.dll
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\bin\Debug\net10.0\BackendTraining.pdb
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.GeneratedMSBuildEditorConfig.editorconfig
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.AssemblyInfoInputs.cache
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.AssemblyInfo.cs
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.csproj.CoreCompileInputs.cache
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.dll
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\refint\BackendTraining.dll
-c:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.pdb
-C:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\BackendTraining.genruntimeconfig.cache
-C:\Users\MAXIM\Documents\обучение dotnet backend\BackendTraining\obj\Debug\net10.0\ref\BackendTraining.dll
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/bin/Debug/net10.0/BackendTraining.exe
+C:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/bin/Debug/net10.0/BackendTraining.deps.json
+C:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/bin/Debug/net10.0/BackendTraining.runtimeconfig.json
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/bin/Debug/net10.0/BackendTraining.dll
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/bin/Debug/net10.0/BackendTraining.pdb
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.GeneratedMSBuildEditorConfig.editorconfig
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.AssemblyInfoInputs.cache
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.AssemblyInfo.cs
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.csproj.CoreCompileInputs.cache
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.dll
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/refint/BackendTraining.dll
+c:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.pdb
+C:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/BackendTraining.genruntimeconfig.cache
+C:/Users/MAXIM/Documents/обучение dotnet backend/BackendTraining/obj/Debug/net10.0/ref/BackendTraining.dll
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/BackendTraining
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/BackendTraining.deps.json
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/BackendTraining.runtimeconfig.json
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/BackendTraining.dll
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/BackendTraining.pdb
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.GeneratedMSBuildEditorConfig.editorconfig
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.AssemblyInfoInputs.cache
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.AssemblyInfo.cs
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.csproj.CoreCompileInputs.cache
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.sourcelink.json
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.dll
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/refint/BackendTraining.dll
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.pdb
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.genruntimeconfig.cache
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/ref/BackendTraining.dll
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/MiniBank.Core.dll
+/home/max/backend-learning/Minibank_backend-training/bin/Debug/net10.0/MiniBank.Core.pdb
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendTraining.csproj.AssemblyReference.cache
+/home/max/backend-learning/Minibank_backend-training/obj/Debug/net10.0/BackendT.FB6F6E47.Up2Date

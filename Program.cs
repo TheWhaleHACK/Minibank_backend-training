@@ -130,7 +130,7 @@ while (true)
                     continue;
                 }
 
-                service.Deposit(amount);
+                service.Deposit(amount,out string error);
                 break;
             }
             break;

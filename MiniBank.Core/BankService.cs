@@ -3,7 +3,10 @@ public class BankService
 {
     private readonly BankAccount account;
     private readonly INotification notification;
+    private readonly object _historyLock = new object();
 
+    private decimal _remainingLimit = 10000m;
+    private readonly object _withdrawLock = new();
     private readonly List<BankOperation> history = new List<BankOperation>();
     private readonly SemaphoreSlim _historySemaphore = new SemaphoreSlim(1, 1);
 
@@ -12,27 +15,36 @@ public class BankService
         this.account = account;
         this.notification = notification;
     }
-    public bool Deposit(decimal amount)
+    public bool Deposit(decimal amount, out string error)
     {
+        if (amount <= 0)
+        {
+            error = "Некорректная сумма";
+            notification.Send($"Ошибка пополнения: {error}");
+            return false;
+        }
+
         bool result = account.Deposit(amount);
 
-        if (result)
+        if (!result)
+        {
+            error = "Некорректная сумма";
+            notification.Send($"Ошибка снятия: {error}");
+            return false;
+        }
+
+        lock (_historyLock)
         {
             history.Add(new DepositOperation(amount));
-
-            notification.Send(
-                $"Счёт пополнен на {amount} руб. " +
-                $"Текущий баланс: {account.Balance} руб."
-            );
-        }
-        else
-        {
-            notification.Send(
-                $"Ошибка пополнения! Некорректная сумма: {amount} руб."
-            );
         }
 
-        return result;
+        notification.Send(
+            $"Счёт пополнен на {amount} руб. " +
+            $"Текущий баланс: {account.Balance} руб."
+        );
+
+        error = "";
+        return true;
     }
 
     public bool Withdraw(
@@ -64,7 +76,10 @@ public class BankService
         }
 
         remainingLimit -= amount;
-        history.Add(new WithdrawOperation(amount));
+        lock (_historyLock)
+        {
+            history.Add(new WithdrawOperation(amount));
+        }
 
         error = "";
 
@@ -76,46 +91,69 @@ public class BankService
         return true;
     }
 
+    public bool Withdraw(decimal amount, out string error)
+    {
+        lock (_withdrawLock)
+        {
+            return Withdraw(amount, ref _remainingLimit, out error);
+        }
+    }
+
     public decimal GetTotalDeposits()
     {
         // определяет что именно депозит операция, прошли на 2 неделе
-        return history
-            .Where(operation => operation is DepositOperation)
-            .Sum(t => t.Amount);
+        lock (_historyLock)
+        {
+            return history
+                .Where(operation => operation is DepositOperation)
+                .Sum(t => t.Amount);
+        }
     }
 
     public decimal GetTotalWithdraws()
     {
-        // определяет что именно депозит операция, прошли на 2 неделе
-        return history
-            .Where(operation => operation is WithdrawOperation)
-            .Sum(t => t.Amount);
+        lock (_historyLock)
+        {
+            // определяет что именно депозит операция, прошли на 2 неделе
+            return history
+                .Where(operation => operation is WithdrawOperation)
+                .Sum(t => t.Amount);
+        }
     }
 
     public decimal GetBalanceChange()
     {
-        // Можно по модулю, если не надо знать: ушли ли мы в минус например за месяц или нет
-        return GetTotalDeposits() - GetTotalWithdraws();
+        lock (_historyLock)
+        {
+            // Можно по модулю, если не надо знать: ушли ли мы в минус например за месяц или нет
+            return GetTotalDeposits() - GetTotalWithdraws();
+        }
     }
 
     public decimal GetAverageDeposit()
     {
         // Среднее арифметическое число пополнения
-        var deposits = history
-            .Where(operation => operation is DepositOperation);
+        lock (_historyLock)
+        {
+            var deposits = history
+                .Where(operation => operation is DepositOperation);
 
-        if (!deposits.Any())
-            return 0m;
+            if (!deposits.Any())
+                return 0m;
 
-        return deposits.Average(operation => operation.Amount);
+            return deposits.Average(operation => operation.Amount);
+        }
     }
 
     // По факту они оба одинаковые, просто разными способами. Второй более дешевый, меньше памяти занимает
     public void PrintHistory()
     {
-        foreach (BankOperation operation in history)
+        lock (_historyLock)
         {
-            Console.WriteLine(operation.GetDescription());
+            foreach (BankOperation operation in history)
+            {
+                Console.WriteLine(operation.GetDescription());
+            }
         }
     }
     public string GetHistoryReport()
@@ -123,14 +161,18 @@ public class BankService
         StringBuilder report = new StringBuilder();
         report.AppendLine("История операций:");
 
-        if (history.Count == 0)
-            report.AppendLine("Операций пока нет");
-        else
+        lock (_historyLock)
         {
-            foreach (BankOperation operation in history)
-                report.AppendLine(operation.GetDescription());
+            if (history.Count == 0)
+                report.AppendLine("Операций пока нет");
+            else
+            {
+                foreach (BankOperation operation in history)
+                {
+                    report.AppendLine(operation.GetDescription());
+                }
+            }
         }
-
         return report.ToString();
     }
 
@@ -163,6 +205,16 @@ public class BankService
         finally
         {
             _historySemaphore.Release();
+        }
+    }
+
+    // Возвращает копию истории операций, чтобы избежать проблем с многопоточностью
+    // snapshot - это снимок, копия состояния на данный момент времени
+    public List<BankOperation> GetHistorySnapshot()
+    {
+        lock (_historyLock)
+        {
+            return history.ToList();
         }
     }
 }

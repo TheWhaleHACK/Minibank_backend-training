@@ -1,0 +1,12 @@
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/bin/Debug/net10.0/MiniBank.Core.deps.json
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/bin/Debug/net10.0/MiniBank.Core.dll
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/bin/Debug/net10.0/MiniBank.Core.pdb
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.GeneratedMSBuildEditorConfig.editorconfig
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.AssemblyInfoInputs.cache
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.AssemblyInfo.cs
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.csproj.CoreCompileInputs.cache
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.sourcelink.json
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.dll
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/refint/MiniBank.Core.dll
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/MiniBank.Core.pdb
+/home/max/backend-learning/Minibank_backend-training/MiniBank.Core/obj/Debug/net10.0/ref/MiniBank.Core.dll
