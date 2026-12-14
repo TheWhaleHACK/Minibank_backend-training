@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("b9fef722-a334-42dc-9b9f-77d809926cc7")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniBank.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77526e2ab0c1665bc15abf9bac43e96b3d0effe9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9baab13c129fbf4a5ac03c2fe84f711774c41570")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniBank.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniBank.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

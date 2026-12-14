@@ -1,0 +1,2 @@
+CREATE INDEX ix_operations_test_account_id
+ON operations_test(account_id);
